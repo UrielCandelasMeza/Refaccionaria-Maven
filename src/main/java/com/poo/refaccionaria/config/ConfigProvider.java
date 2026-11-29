@@ -1,0 +1,65 @@
+package com.poo.refaccionaria.config;
+
+import com.poo.refaccionaria.models.UserModel;
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+
+import java.util.Optional;
+
+
+/**
+ *  <h1>ConfigProvider</h1>
+ *  <p>
+ *      Esta clase se dedica a proveer la configuracion directamente hacia hibernate
+ *      provocando desacoplamiento de hibernate y las clases principales haciendo
+ *      mas facil de cambiar de ORM o algo asi en un momento dado.
+ *  </p>
+ *
+ * */
+public class ConfigProvider {
+
+    // Atributos
+    private volatile SessionFactory sessionFactory;
+
+    // Metodos
+
+
+    /** Es el metodo static que devuelve una construccion del objeto
+     *  evitando que el desarrollador cree una instancia y facilitando
+     *  la programacion
+     * */
+    public static ConfigProvider getConfigProvider() {
+        return new ConfigProvider();
+    }
+
+    /** Es un metodo <b>SessionFactory</b> que se dedica a obtener la sessionFactory
+     *  si no existe la sessionFactory la crea
+     *  si existe devuelve el sessionFactory
+     * */
+    public SessionFactory getSessionFactory() {
+        if (this.sessionFactory == null) {
+            synchronized (ConfigProvider.class) {
+                if (this.sessionFactory == null) {
+                    createSessionFactory();
+                }
+            }
+        }
+        return this.sessionFactory;
+    }
+
+    /** Es un metodo <b>void</b> que se dedica a cerrar la sessionFactory */
+    public void closeSessionFactory() {
+        if(this.sessionFactory == null || !(this.sessionFactory.isOpen())) {
+            return;
+        }
+        this.sessionFactory.close();
+    }
+
+    /** Es un metodo <b>void</b> que se dedica a crear la sessionFactory */
+    private void createSessionFactory() {
+        Configuration config = new Configuration()
+                .addAnnotatedClass(UserModel.class);
+        this.sessionFactory = config.buildSessionFactory();
+    }
+
+}
