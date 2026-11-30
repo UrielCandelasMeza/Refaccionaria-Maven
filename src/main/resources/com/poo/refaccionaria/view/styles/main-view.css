@@ -1,0 +1,43 @@
+.root {
+    -fx-bg-primary: #F1DAC4;
+    -fx-bg-surface: #A69CAC;
+    -fx-hover: #777390;
+    -fx-accent-primary: #474973;
+    -fx-accent-secondary: #161B33;
+    -fx-text-main: #0D0C1D;
+}
+
+.grid-pane {
+    -fx-background-color: -fx-bg-primary;
+    -fx-text-fill: -fx-text-main;
+}
+
+.title {
+    -fx-font-size: 30px;
+    -fx-font-weight: 3px;
+    -fx-text-fill: -fx-text-main;
+}
+
+.button {
+    -fx-background-color: -fx-accent-primary;
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-padding: 7px 40px;
+}
+.button:hover {
+    -fx-background-color: -fx-hover;
+    -fx-text-fill: white;
+}
+
+.text {
+    -fx-font-size: 20px;
+    -fx-text-fill: -fx-text-main;
+}
+
+.left-pane {
+
+}
+
+.right-pane {
+    -fx-padding: 100px;
+}

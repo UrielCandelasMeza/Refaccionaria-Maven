@@ -3,6 +3,12 @@ package com.poo.refaccionaria;
 import java.io.IOException;
 
 import com.poo.refaccionaria.config.ConfigProvider;
+import com.poo.refaccionaria.controllers.LoginController;
+import com.poo.refaccionaria.controllers.MainViewController;
+import com.poo.refaccionaria.controllers.Navigator;
+import com.poo.refaccionaria.controllers.ViewRegistry;
+import com.poo.refaccionaria.services.LoginService;
+import com.poo.refaccionaria.services.UserService;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -19,14 +25,29 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+
+        var sessionFactory = ConfigProvider.getConfigProvider().getSessionFactory();
+
+        UserService userService = new UserService(sessionFactory);
+        LoginService loginService = new LoginService(sessionFactory);
+
+        ViewRegistry registry = new ViewRegistry();
+        Navigator navigator = new Navigator(registry.controllerFactory());
+
+        registry.register(LoginController.class, () -> new LoginController(loginService, navigator));
+        registry.register(MainViewController.class, () -> new MainViewController(navigator));
+
+
         var fxmlUrl = App.class.getResource("/com/poo/refaccionaria/view/main-view.fxml");
-        ConfigProvider.getConfigProvider().getSessionFactory();
         if (fxmlUrl == null)
             throw new IllegalStateException("No se encontro el archivo main-view.fxml, deberia crearlo");
-        Parent root = FXMLLoader.load(fxmlUrl);
+        FXMLLoader loader = new FXMLLoader(fxmlUrl);
+        loader.setControllerFactory(registry.controllerFactory());
+        Parent root = loader.load();
         Scene scene = new Scene(root, WIDTH, HEIGHT);
         stage.setTitle("Refaccionaria");
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
     }
 
