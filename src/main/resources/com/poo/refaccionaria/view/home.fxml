@@ -8,6 +8,5 @@
 
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME">
-
+            fx:controller="com.poo.refaccionaria.controllers.HomeController">
 </AnchorPane>

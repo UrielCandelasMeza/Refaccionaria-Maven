@@ -1,5 +1,6 @@
 package com.poo.refaccionaria.services;
 
+import com.poo.refaccionaria.models.AdminModel;
 import com.poo.refaccionaria.models.UserModel;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;

@@ -1,0 +1,108 @@
+.root {
+    -fx-bg-primary: #F1DAC4;
+    -fx-bg-surface: #A69CAC;
+    -fx-hover: #777390;
+    -fx-accent-primary: #474973;
+    -fx-accent-secondary: #161B33;
+    -fx-text-main: #0D0C1D;
+    -fx-font-family: "System";
+}
+
+.root-pane {
+    -fx-background-color: -fx-bg-primary;
+}
+
+.top-bar {
+    -fx-background-color: -fx-accent-secondary;
+    -fx-border-color: -fx-accent-primary;
+    -fx-border-width: 0 0 2 0;
+}
+
+.top-brand-icon {
+    -fx-icon-color: -fx-bg-primary;
+}
+
+.top-brand {
+    -fx-text-fill: -fx-bg-primary;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.top-title {
+    -fx-text-fill: -fx-bg-primary;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.logout-button {
+    -fx-background-color: -fx-accent-primary;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.logout-button .logout-icon {
+    -fx-icon-color: #FFFFFF;
+}
+
+.logout-button:hover {
+    -fx-background-color: -fx-hover;
+}
+
+.sidebar {
+    -fx-background-color: -fx-bg-primary;
+    -fx-border-color: -fx-accent-secondary;
+    -fx-border-width: 0 1 0 0;
+    -fx-border-style: solid;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-main;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 12;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 14 12 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.nav-button .nav-icon {
+    -fx-icon-color: -fx-accent-primary;
+}
+
+.nav-button:hover {
+    -fx-background-color: -fx-bg-surface;
+}
+
+.nav-button.active {
+    -fx-background-color: -fx-accent-primary;
+    -fx-text-fill: #FFFFFF;
+}
+
+.nav-button.active .nav-icon {
+    -fx-icon-color: #FFFFFF;
+}
+
+.content-area {
+    -fx-background-color: -fx-bg-primary;
+}
+
+.welcome-icon {
+    -fx-icon-color: -fx-accent-primary;
+}
+
+.welcome-title {
+    -fx-text-fill: -fx-text-main;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.welcome-subtitle {
+    -fx-text-fill: -fx-accent-secondary;
+    -fx-font-size: 16px;
+}

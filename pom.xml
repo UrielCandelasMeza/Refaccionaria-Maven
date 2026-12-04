@@ -17,6 +17,7 @@
     <javafx.version>21.0.3</javafx.version>
     <hibernate.version>7.4.17.Final</hibernate.version>
     <xerial.version>3.53.4.0</xerial.version>
+    <ikonli.version>12.3.1</ikonli.version>
   </properties>
 
   <dependencyManagement>
@@ -74,6 +75,17 @@
       <groupId>org.openjfx</groupId>
       <artifactId>javafx-fxml</artifactId>
       <version>${javafx.version}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.kordamp.ikonli</groupId>
+      <artifactId>ikonli-javafx</artifactId>
+      <version>${ikonli.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.kordamp.ikonli</groupId>
+      <artifactId>ikonli-materialdesign2-pack</artifactId>
+      <version>${ikonli.version}</version>
     </dependency>
 
     <!-- Optionally: parameterized tests support -->

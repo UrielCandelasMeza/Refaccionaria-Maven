@@ -1,0 +1,122 @@
+.root {
+    -fx-bg-primary: #F1DAC4;
+    -fx-bg-surface: #A69CAC;
+    -fx-hover: #777390;
+    -fx-accent-primary: #474973;
+    -fx-accent-secondary: #161B33;
+    -fx-text-main: #0D0C1D;
+    -fx-font-family: "System";
+}
+
+.grid-pane {
+    -fx-background-color: -fx-bg-primary;
+}
+
+.left-pane {
+    -fx-background-color: -fx-accent-secondary;
+}
+
+.hero-icon {
+    -fx-icon-color: -fx-bg-primary;
+}
+
+.brand-caption {
+    -fx-text-fill: -fx-bg-primary;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.brand-subcaption {
+    -fx-text-fill: -fx-bg-surface;
+    -fx-font-size: 14px;
+}
+
+.right-pane {
+    -fx-background-color: -fx-bg-primary;
+}
+
+.title {
+    -fx-text-fill: -fx-text-main;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+.subtitle {
+    -fx-text-fill: -fx-accent-secondary;
+    -fx-font-size: 14px;
+}
+
+.field-label {
+    -fx-text-fill: -fx-text-main;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.input-group {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -fx-bg-surface;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 6 12 6 12;
+}
+
+.input-group:focused-within {
+    -fx-border-color: -fx-accent-primary;
+}
+
+.input-icon {
+    -fx-icon-color: -fx-accent-primary;
+}
+
+.text-input {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: -fx-text-main;
+    -fx-font-size: 14px;
+}
+
+.back-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-accent-primary;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 8 4 0;
+    -fx-cursor: hand;
+}
+
+.back-button .back-icon {
+    -fx-icon-color: -fx-accent-primary;
+}
+
+.back-button:hover {
+    -fx-text-fill: -fx-accent-secondary;
+}
+
+.error-label {
+    -fx-text-fill: #B00020;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.primary-button {
+    -fx-background-color: -fx-accent-primary;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 24 12 24;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.primary-button .button-icon {
+    -fx-icon-color: #FFFFFF;
+}
+
+.primary-button:hover {
+    -fx-background-color: -fx-hover;
+}
+
+.primary-button:pressed {
+    -fx-background-color: -fx-accent-secondary;
+}

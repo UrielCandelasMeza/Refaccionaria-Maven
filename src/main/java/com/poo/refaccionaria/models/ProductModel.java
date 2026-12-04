@@ -27,7 +27,7 @@ public class ProductModel {
     @Column(nullable = false, length = 200)
     private String description;
 
-    protected ProductModel() {}
+    public ProductModel() {}
 
     public ProductModel(String productId, ProviderModel provider, BigDecimal price, String description) {
         this.productId = productId;

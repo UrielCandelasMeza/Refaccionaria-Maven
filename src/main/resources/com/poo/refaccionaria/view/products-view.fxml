@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.poo.refaccionaria.controllers.ProductsController"
+      stylesheets="@styles/crud-view.css"
+      spacing="16"
+      styleClass="crud-root">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <FontIcon iconLiteral="mdi2p-package-variant-closed" iconSize="24" styleClass="crud-title-icon"/>
+        <Label text="Gestionar productos" styleClass="crud-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtSearch" promptText="Buscar código o nombre..." prefWidth="240" styleClass="crud-input"/>
+    </HBox>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tableProducts" HBox.hgrow="ALWAYS" styleClass="crud-table">
+            <columns>
+                <TableColumn fx:id="colCode" text="Código" prefWidth="120"/>
+                <TableColumn fx:id="colName" text="Nombre" prefWidth="190"/>
+                <TableColumn fx:id="colProvider" text="Proveedor" prefWidth="160"/>
+                <TableColumn fx:id="colPrice" text="Precio" prefWidth="100"/>
+                <TableColumn fx:id="colDescription" text="Descripción" prefWidth="220"/>
+            </columns>
+        </TableView>
+
+        <VBox spacing="10" prefWidth="320" styleClass="crud-card">
+            <padding>
+                <Insets top="18" right="18" bottom="18" left="18"/>
+            </padding>
+            <Label text="Datos del producto" styleClass="card-title"/>
+
+            <Label text="Código (product_id) *" styleClass="field-label"/>
+            <TextField fx:id="txtProductId" promptText="Ej. BAL-1042" styleClass="crud-input"/>
+
+            <Label text="Proveedor *" styleClass="field-label"/>
+            <ComboBox fx:id="cmbProvider" maxWidth="Infinity" promptText="Selecciona proveedor" styleClass="crud-combo"/>
+
+            <Label text="Nombre *" styleClass="field-label"/>
+            <TextField fx:id="txtName" promptText="Ej. Balatas delanteras" styleClass="crud-input"/>
+
+            <Label text="Precio *" styleClass="field-label"/>
+            <TextField fx:id="txtPrice" promptText="Ej. 450.00" styleClass="crud-input"/>
+
+            <Label text="Descripción *" styleClass="field-label"/>
+            <TextArea fx:id="txtDescription" promptText="Compatibilidad, marca, especificación" prefRowCount="3" wrapText="true" styleClass="crud-textarea"/>
+
+            <Label fx:id="lblFeedback" visible="false" managed="false" wrapText="true" styleClass="feedback-label"/>
+
+            <HBox spacing="8">
+                <Button text="Guardar" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn-primary" onAction="#handleSave">
+                    <graphic><FontIcon iconLiteral="mdi2c-content-save" iconSize="16" styleClass="icon-white"/></graphic>
+                </Button>
+                <Button text="Nuevo" styleClass="btn-secondary" onAction="#clearForm">
+                    <graphic><FontIcon iconLiteral="mdi2p-plus" iconSize="16" styleClass="icon-dark"/></graphic>
+                </Button>
+            </HBox>
+
+            <Button text="Eliminar seleccionado" maxWidth="Infinity" styleClass="btn-danger" onAction="#handleDelete">
+                <graphic><FontIcon iconLiteral="mdi2d-delete-outline" iconSize="16" styleClass="icon-white"/></graphic>
+            </Button>
+        </VBox>
+    </HBox>
+</VBox>

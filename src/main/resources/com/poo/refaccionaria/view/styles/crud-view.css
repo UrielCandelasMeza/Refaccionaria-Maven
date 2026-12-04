@@ -1,0 +1,129 @@
+.root {
+    -fx-bg-primary: #F1DAC4;
+    -fx-bg-surface: #A69CAC;
+    -fx-hover: #777390;
+    -fx-accent-primary: #474973;
+    -fx-accent-secondary: #161B33;
+    -fx-text-main: #0D0C1D;
+}
+
+.crud-root {
+    -fx-background-color: -fx-bg-primary;
+}
+
+.crud-title-icon {
+    -fx-icon-color: -fx-accent-primary;
+}
+
+.crud-title {
+    -fx-text-fill: -fx-text-main;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.card-title {
+    -fx-text-fill: -fx-text-main;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.field-label {
+    -fx-text-fill: -fx-text-main;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.crud-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: -fx-bg-surface;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+.crud-input, .crud-textarea, .crud-combo {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -fx-bg-surface;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: -fx-text-main;
+}
+
+.crud-input:focused, .crud-textarea:focused, .crud-combo:focused {
+    -fx-border-color: -fx-accent-primary;
+}
+
+.crud-table {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -fx-bg-surface;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.crud-table .column-header-background {
+    -fx-background-color: -fx-accent-secondary;
+}
+
+.crud-table .column-header .label {
+    -fx-text-fill: -fx-bg-primary;
+    -fx-font-weight: bold;
+}
+
+.crud-table .table-row-cell:selected {
+    -fx-background-color: -fx-bg-surface;
+}
+
+.btn-primary {
+    -fx-background-color: -fx-accent-primary;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -fx-hover;
+}
+
+.btn-secondary {
+    -fx-background-color: -fx-bg-surface;
+    -fx-text-fill: -fx-text-main;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-danger {
+    -fx-background-color: #8E1B2A;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.feedback-label {
+    -fx-text-fill: #8E1B2A;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.icon-white { -fx-icon-color: #FFFFFF; }
+.icon-dark  { -fx-icon-color: -fx-text-main; }
+
+.crud-table .column-header-background {
+    -fx-background-color: -fx-accent-secondary;
+}
+
+.crud-table .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent -fx-bg-surface transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+
+.crud-table .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}

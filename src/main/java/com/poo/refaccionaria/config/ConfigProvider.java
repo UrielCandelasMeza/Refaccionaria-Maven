@@ -1,5 +1,6 @@
 package com.poo.refaccionaria.config;
 
+import com.poo.refaccionaria.models.AdminModel;
 import com.poo.refaccionaria.models.UserModel;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
@@ -19,17 +20,21 @@ import java.util.Optional;
 public class ConfigProvider {
 
     // Atributos
+    private static final ConfigProvider INSTANCE = new ConfigProvider();
     private volatile SessionFactory sessionFactory;
 
     // Metodos
 
+    private ConfigProvider() {
+    }
+
 
     /** Es el metodo static que devuelve una construccion del objeto
      *  evitando que el desarrollador cree una instancia y facilitando
-     *  la programacion
+     *  la programacion. Siempre devuelve la misma instancia.
      * */
     public static ConfigProvider getConfigProvider() {
-        return new ConfigProvider();
+        return INSTANCE;
     }
 
     /** Es un metodo <b>SessionFactory</b> que se dedica a obtener la sessionFactory
@@ -58,7 +63,11 @@ public class ConfigProvider {
     /** Es un metodo <b>void</b> que se dedica a crear la sessionFactory */
     private void createSessionFactory() {
         Configuration config = new Configuration()
-                .addAnnotatedClass(UserModel.class);
+                .addAnnotatedClass(com.poo.refaccionaria.models.UserModel.class)
+                .addAnnotatedClass(com.poo.refaccionaria.models.AdminModel.class)
+                .addAnnotatedClass(com.poo.refaccionaria.models.ProductModel.class)
+                .addAnnotatedClass(com.poo.refaccionaria.models.ProviderModel.class)
+                .addAnnotatedClass(com.poo.refaccionaria.models.LocationModel.class);
         this.sessionFactory = config.buildSessionFactory();
     }
 

@@ -8,5 +8,6 @@ module com.poo.refaccionaria {
   opens com.poo.refaccionaria to javafx.fxml;
   opens com.poo.refaccionaria.controllers to javafx.fxml;
   opens com.poo.refaccionaria.models to org.hibernate.orm.core;
+  opens com.poo.refaccionaria.models.id to org.hibernate.orm.core;
   exports com.poo.refaccionaria;
 }

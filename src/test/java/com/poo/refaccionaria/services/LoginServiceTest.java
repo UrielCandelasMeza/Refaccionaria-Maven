@@ -1,6 +1,7 @@
 package com.poo.refaccionaria.services;
 
 import com.poo.refaccionaria.config.ConfigProvider;
+import com.poo.refaccionaria.models.AdminModel;
 import com.poo.refaccionaria.models.UserModel;
 import org.hibernate.SessionFactory;
 import org.junit.jupiter.api.AfterAll;
@@ -38,5 +39,22 @@ class LoginServiceTest {
         assertEquals(email, creado.get().getEmail());
         assertTrue(loginService.login(email, password));
         assertFalse(loginService.login(email, "wrong"));
+    }
+
+    @Test
+    void shouldRegisterNewAdmin() {
+        String email = "admin2@refaccionaria.com";
+        String password = "secret123";
+
+        loginService.register(email, password, "Admin", "Dos");
+
+        AdminService adminService = new AdminService(sessionFactory);
+        Optional<AdminModel> created = adminService.registerAdmin(email);
+
+        assertTrue(created.isPresent());
+        assertEquals(email, created.get().getUser().getEmail());
+        assertTrue(loginService.login(email, created.get().getUser().getPassword()));
+        assertFalse(loginService.login(email, "wrong"));
+        assertTrue(adminService.isAdmin(email));
     }
 }

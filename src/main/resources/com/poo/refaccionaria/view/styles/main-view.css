@@ -5,39 +5,61 @@
     -fx-accent-primary: #474973;
     -fx-accent-secondary: #161B33;
     -fx-text-main: #0D0C1D;
+    -fx-font-family: "System";
 }
 
 .grid-pane {
     -fx-background-color: -fx-bg-primary;
-    -fx-text-fill: -fx-text-main;
-}
-
-.title {
-    -fx-font-size: 30px;
-    -fx-font-weight: 3px;
-    -fx-text-fill: -fx-text-main;
-}
-
-.button {
-    -fx-background-color: -fx-accent-primary;
-    -fx-text-fill: white;
-    -fx-font-size: 20px;
-    -fx-padding: 7px 40px;
-}
-.button:hover {
-    -fx-background-color: -fx-hover;
-    -fx-text-fill: white;
-}
-
-.text {
-    -fx-font-size: 20px;
-    -fx-text-fill: -fx-text-main;
 }
 
 .left-pane {
+    -fx-background-color: -fx-accent-secondary;
+}
 
+.hero-icon {
+    -fx-icon-color: -fx-bg-primary;
+}
+
+.brand-caption {
+    -fx-text-fill: -fx-bg-primary;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
 }
 
 .right-pane {
-    -fx-padding: 100px;
+    -fx-background-color: -fx-bg-primary;
+}
+
+.title {
+    -fx-text-fill: -fx-text-main;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.text {
+    -fx-text-fill: -fx-accent-secondary;
+    -fx-font-size: 16px;
+    -fx-line-spacing: 4px;
+}
+
+.primary-button {
+    -fx-background-color: -fx-accent-primary;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 24 12 24;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.primary-button .button-icon {
+    -fx-icon-color: #FFFFFF;
+}
+
+.primary-button:hover {
+    -fx-background-color: -fx-hover;
+}
+
+.primary-button:pressed {
+    -fx-background-color: -fx-accent-secondary;
 }

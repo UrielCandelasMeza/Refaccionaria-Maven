@@ -3,11 +3,22 @@ package com.poo.refaccionaria;
 import java.io.IOException;
 
 import com.poo.refaccionaria.config.ConfigProvider;
+import com.poo.refaccionaria.controllers.AdminController;
+import com.poo.refaccionaria.controllers.HomeController;
+import com.poo.refaccionaria.controllers.LocationsController;
 import com.poo.refaccionaria.controllers.LoginController;
 import com.poo.refaccionaria.controllers.MainViewController;
 import com.poo.refaccionaria.controllers.Navigator;
+import com.poo.refaccionaria.controllers.ProductsController;
+import com.poo.refaccionaria.controllers.ProvidersController;
+import com.poo.refaccionaria.controllers.SellerController;
+import com.poo.refaccionaria.controllers.UserSession;
 import com.poo.refaccionaria.controllers.ViewRegistry;
+import com.poo.refaccionaria.services.AdminService;
+import com.poo.refaccionaria.services.LocationService;
 import com.poo.refaccionaria.services.LoginService;
+import com.poo.refaccionaria.services.ProductService;
+import com.poo.refaccionaria.services.ProviderService;
 import com.poo.refaccionaria.services.UserService;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -30,13 +41,23 @@ public class App extends Application {
 
         UserService userService = new UserService(sessionFactory);
         LoginService loginService = new LoginService(sessionFactory);
+        AdminService adminService = new AdminService(sessionFactory);
+        ProductService productService = new ProductService(sessionFactory);
+        ProviderService providerService = new ProviderService(sessionFactory);
+        LocationService locationService = new LocationService(sessionFactory);
+        UserSession userSession = new UserSession();
 
         ViewRegistry registry = new ViewRegistry();
         Navigator navigator = new Navigator(registry.controllerFactory());
 
-        registry.register(LoginController.class, () -> new LoginController(loginService, navigator));
+        registry.register(LoginController.class, () -> new LoginController(loginService, navigator, userSession));
         registry.register(MainViewController.class, () -> new MainViewController(navigator));
-
+        registry.register(HomeController.class, () -> new HomeController(adminService, navigator, userSession));
+        registry.register(AdminController.class, () -> new AdminController(adminService, navigator, userSession, registry.controllerFactory()));
+        registry.register(SellerController.class, SellerController::new);
+        registry.register(ProductsController.class, () -> new ProductsController(productService));
+        registry.register(ProvidersController.class, () -> new ProvidersController(providerService));
+        registry.register(LocationsController.class, () -> new LocationsController(locationService));
 
         var fxmlUrl = App.class.getResource("/com/poo/refaccionaria/view/main-view.fxml");
         if (fxmlUrl == null)
@@ -45,16 +66,17 @@ public class App extends Application {
         loader.setControllerFactory(registry.controllerFactory());
         Parent root = loader.load();
         Scene scene = new Scene(root, WIDTH, HEIGHT);
+        navigator.setScene(scene);
         stage.setTitle("Refaccionaria");
         stage.setScene(scene);
         stage.setMaximized(true);
         stage.show();
     }
 
-     @Override
-     public void stop() {
+    @Override
+    public void stop() {
         ConfigProvider.getConfigProvider().closeSessionFactory();
-     }
+    }
 
     public static void main(String[] args) {
 
