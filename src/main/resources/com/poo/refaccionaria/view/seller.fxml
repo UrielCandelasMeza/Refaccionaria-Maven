@@ -1,17 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
+<BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.poo.refaccionaria.controllers.SellerController"
-            prefHeight="400.0" prefWidth="600.0">
+            fx:controller="com.poo.refaccionaria.controllers.SellerPosController"
+            stylesheets="@styles/crud-view.css"
+            styleClass="crud-root">
 
-    <Label text="Panel de vendedor"
-           layoutX="20" layoutY="20"/>
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="pos-top-bar">
+            <padding>
+                <Insets top="12" right="24" bottom="12" left="24"/>
+            </padding>
 
-</AnchorPane>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <FontIcon iconLiteral="mdi2w-wrench" iconSize="20" styleClass="pos-brand-icon"/>
+                <Label text="Refaccionaria" styleClass="pos-brand"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Vendedor" styleClass="pos-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Cerrar venta" fx:id="btnCloseSale" styleClass="pos-btn-primary" onAction="#handleCloseSale">
+                    <graphic><FontIcon iconLiteral="mdi2c-check-circle-outline" iconSize="15" styleClass="icon-white"/></graphic>
+                </Button>
+                <Button text="Cerrar sesión" fx:id="btnLogout" styleClass="pos-btn-secondary" onAction="#handleLogout">
+                    <graphic><FontIcon iconLiteral="mdi2l-logout" iconSize="15" styleClass="icon-white"/></graphic>
+                </Button>
+            </HBox>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="20" styleClass="crud-root">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- Columna izquierda: carrito y subtotal -->
+            <VBox spacing="12" prefWidth="480" minWidth="420" styleClass="crud-card">
+                <padding>
+                    <Insets top="16" right="16" bottom="16" left="16"/>
+                </padding>
+
+                <Label text="Carrito" styleClass="card-title"/>
+
+                <TableView fx:id="tableCart" VBox.vgrow="ALWAYS" styleClass="crud-table">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colName" text="Nombre" minWidth="180" prefWidth="260"/>
+                        <TableColumn fx:id="colQuantity" text="Cantidad" minWidth="90" prefWidth="100"/>
+                        <TableColumn fx:id="colPrice" text="Precio" minWidth="90" prefWidth="110"/>
+                    </columns>
+                </TableView>
+
+                <Separator/>
+
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Subtotal" styleClass="crud-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblSubtotal" text="\$0.00" styleClass="crud-title"/>
+                </HBox>
+                <Label fx:id="lblFeedback" visible="false" managed="false" wrapText="true" styleClass="feedback-label"/>
+            </VBox>
+
+            <!-- Columna derecha: buscador y resultados (más ancha) -->
+            <VBox spacing="16" prefWidth="760" minWidth="620" HBox.hgrow="ALWAYS">
+                <VBox spacing="12" styleClass="crud-card">
+                    <padding>
+                        <Insets top="16" right="16" bottom="16" left="16"/>
+                    </padding>
+                    <Label text="Buscar producto" styleClass="card-title"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtSearch" promptText="Nombre o código..." styleClass="crud-input" HBox.hgrow="ALWAYS" onAction="#handleSearch"/>
+                        <Button text="Buscar" fx:id="btnSearch" styleClass="btn-primary" onAction="#handleSearch">
+                            <graphic><FontIcon iconLiteral="mdi2m-magnify" iconSize="15" styleClass="icon-white"/></graphic>
+                        </Button>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="12" VBox.vgrow="ALWAYS" styleClass="crud-card">
+                    <padding>
+                        <Insets top="16" right="16" bottom="16" left="16"/>
+                    </padding>
+                    <Label text="Resultados" styleClass="card-title"/>
+                    <TableView fx:id="tableResults" VBox.vgrow="ALWAYS" styleClass="crud-table">
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="colResultCode" text="Código" minWidth="110" prefWidth="130"/>
+                            <TableColumn fx:id="colResultName" text="Nombre" minWidth="240" prefWidth="340"/>
+                            <TableColumn fx:id="colResultPrice" text="Precio" minWidth="90" prefWidth="110"/>
+                            <TableColumn fx:id="colResultAdd" text="Agregar" minWidth="90" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

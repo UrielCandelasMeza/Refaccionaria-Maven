@@ -5,6 +5,7 @@ import com.poo.refaccionaria.models.LocationModel;
 import com.poo.refaccionaria.models.ProductInventoryModel;
 import com.poo.refaccionaria.models.ProductModel;
 import com.poo.refaccionaria.models.ProviderModel;
+import com.poo.refaccionaria.models.id.ProductId;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -14,7 +15,6 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -36,22 +36,23 @@ class InventoryServiceTest {
 
     @Test
     void crudDeInventario() {
-        ProviderModel provider = createProvider("Proveedor Inv " + UUID.randomUUID());
-        LocationModel location = createLocation("Bodega " + UUID.randomUUID());
-        String sku = "SKU-" + UUID.randomUUID().toString().substring(0, 8);
-        ProductModel product = createProduct(sku, provider, "Filtro " + sku, new BigDecimal("199.99"));
+        ProviderModel provider = findOrCreateProvider("Proveedor Inv 1");
+        LocationModel location = findOrCreateLocation("Bodega Inv 1");
+        ProductModel product = findOrCreateProduct("SKU-INV-001", provider, "Filtro Inv 1", new BigDecimal("199.99"));
+
+        deleteInventoryIfExists(product, location);
 
         inventoryService.save(product, location, 10, null);
 
         List<ProductInventoryModel> all = inventoryService.findAll();
         ProductInventoryModel row = all.stream()
-                .filter(i -> i.getProduct().getProductId().equals(sku)
+                .filter(i -> i.getProduct().getProductId().equals("SKU-INV-001")
                         && i.getLocation().getId().equals(location.getId()))
                 .findFirst()
                 .orElseThrow();
 
         assertEquals(10, row.getAmount());
-        assertEquals("Filtro " + sku, row.getProduct().getName());
+        assertEquals("Filtro Inv 1", row.getProduct().getName());
         assertEquals(provider.getName(), row.getProduct().getProvider().getName());
 
         inventoryService.save(product, location, 25, row);
@@ -68,16 +69,23 @@ class InventoryServiceTest {
 
     @Test
     void noPermiteCantidadNegativa() {
-        ProviderModel provider = createProvider("Proveedor Neg " + UUID.randomUUID());
-        LocationModel location = createLocation("Bodega Neg " + UUID.randomUUID());
-        String sku = "SKU-" + UUID.randomUUID().toString().substring(0, 8);
-        ProductModel product = createProduct(sku, provider, "Aceite " + sku, new BigDecimal("99.00"));
+        ProviderModel provider = findOrCreateProvider("Proveedor Inv 2");
+        LocationModel location = findOrCreateLocation("Bodega Inv 2");
+        ProductModel product = findOrCreateProduct("SKU-INV-002", provider, "Aceite Inv 2", new BigDecimal("99.00"));
 
         assertThrows(IllegalArgumentException.class,
                 () -> inventoryService.save(product, location, -1, null));
     }
 
-    private ProviderModel createProvider(String name) {
+    private ProviderModel findOrCreateProvider(String name) {
+        try (Session session = sessionFactory.openSession()) {
+            ProviderModel existing = session.createQuery(
+                            "FROM ProviderModel p WHERE p.name = :name", ProviderModel.class)
+                    .setParameter("name", name)
+                    .setMaxResults(1)
+                    .uniqueResult();
+            if (existing != null) return existing;
+        }
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -93,7 +101,15 @@ class InventoryServiceTest {
         }
     }
 
-    private LocationModel createLocation(String name) {
+    private LocationModel findOrCreateLocation(String name) {
+        try (Session session = sessionFactory.openSession()) {
+            LocationModel existing = session.createQuery(
+                            "FROM LocationModel l WHERE l.name = :name", LocationModel.class)
+                    .setParameter("name", name)
+                    .setMaxResults(1)
+                    .uniqueResult();
+            if (existing != null) return existing;
+        }
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -109,7 +125,11 @@ class InventoryServiceTest {
         }
     }
 
-    private ProductModel createProduct(String sku, ProviderModel provider, String name, BigDecimal price) {
+    private ProductModel findOrCreateProduct(String sku, ProviderModel provider, String name, BigDecimal price) {
+        try (Session session = sessionFactory.openSession()) {
+            ProductModel existing = session.find(ProductModel.class, new ProductId(sku, provider.getId()));
+            if (existing != null) return existing;
+        }
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -123,6 +143,30 @@ class InventoryServiceTest {
             session.persist(p);
             tx.commit();
             return p;
+        } catch (Exception e) {
+            if (tx != null && tx.isActive()) tx.rollback();
+            throw e;
+        }
+    }
+
+    private void deleteInventoryIfExists(ProductModel product, LocationModel location) {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            ProductInventoryModel existing = session.createQuery(
+                            "SELECT i FROM ProductInventoryModel i " +
+                                    "WHERE i.product.productId = :productId " +
+                                    "AND i.product.provider.id = :providerId " +
+                                    "AND i.location.id = :locationId",
+                            ProductInventoryModel.class)
+                    .setParameter("productId", product.getProductId())
+                    .setParameter("providerId", product.getProvider().getId())
+                    .setParameter("locationId", location.getId())
+                    .uniqueResult();
+            if (existing != null) {
+                session.remove(existing);
+            }
+            tx.commit();
         } catch (Exception e) {
             if (tx != null && tx.isActive()) tx.rollback();
             throw e;

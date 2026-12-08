@@ -14,7 +14,10 @@ import com.poo.refaccionaria.controllers.ProductsController;
 import com.poo.refaccionaria.controllers.ProvidersController;
 import com.poo.refaccionaria.controllers.SalesController;
 import com.poo.refaccionaria.controllers.SellerController;
+import com.poo.refaccionaria.controllers.SellerPosController;
 import com.poo.refaccionaria.controllers.SellersController;
+import com.poo.refaccionaria.controllers.TicketContext;
+import com.poo.refaccionaria.controllers.TicketController;
 import com.poo.refaccionaria.controllers.UserSession;
 import com.poo.refaccionaria.controllers.ViewRegistry;
 import com.poo.refaccionaria.services.AdminService;
@@ -24,7 +27,9 @@ import com.poo.refaccionaria.services.LoginService;
 import com.poo.refaccionaria.services.ProductService;
 import com.poo.refaccionaria.services.ProviderService;
 import com.poo.refaccionaria.services.SalesService;
+import com.poo.refaccionaria.services.SellerPosService;
 import com.poo.refaccionaria.services.SellersService;
+import com.poo.refaccionaria.services.TicketPdfService;
 import com.poo.refaccionaria.services.UserService;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -54,6 +59,9 @@ public class App extends Application {
         InventoryService inventoryService = new InventoryService(sessionFactory);
         SalesService salesService = new SalesService(sessionFactory);
         SellersService sellersService = new SellersService(sessionFactory);
+        SellerPosService sellerPosService = new SellerPosService(sessionFactory);
+        TicketPdfService ticketPdfService = new TicketPdfService();
+        TicketContext ticketContext = new TicketContext();
         UserSession userSession = new UserSession();
 
         ViewRegistry registry = new ViewRegistry();
@@ -64,6 +72,10 @@ public class App extends Application {
         registry.register(HomeController.class, () -> new HomeController(adminService, navigator, userSession));
         registry.register(AdminController.class, () -> new AdminController(adminService, navigator, userSession, registry.controllerFactory()));
         registry.register(SellerController.class, SellerController::new);
+        registry.register(SellerPosController.class, () -> new SellerPosController(
+                sellerPosService, salesService, locationService, loginService, navigator, userSession, ticketContext));
+        registry.register(TicketController.class, () -> new TicketController(
+                salesService, ticketPdfService, ticketContext, navigator));
         registry.register(ProductsController.class, () -> new ProductsController(productService));
         registry.register(ProvidersController.class, () -> new ProvidersController(providerService));
         registry.register(LocationsController.class, () -> new LocationsController(locationService));

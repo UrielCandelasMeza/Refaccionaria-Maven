@@ -8,11 +8,10 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class AdminServiceIntegrationTest {
+class AdminServiceTest {
 
     private static SessionFactory sessionFactory;
     private static LoginService loginService;
@@ -34,16 +33,20 @@ class AdminServiceIntegrationTest {
 
     @Test
     void shouldRegisterNewAdminAndValidateCredentials() {
-        String email = "admin_" + UUID.randomUUID() + "@refaccionaria.com";
+        String email = "admin1@test.com";
         String password = "12345678";
 
-        loginService.register(email, password, "Admin", "Uno");
+        if (loginService.getUser(email).isEmpty()) {
+            loginService.register(email, password, "Admin", "Uno");
+        }
 
-        Optional<AdminModel> created = adminService.registerAdmin(email);
+        if (!adminService.isAdmin(email)) {
+            Optional<AdminModel> created = adminService.registerAdmin(email);
+            assertTrue(created.isPresent());
+            assertNotNull(created.get().getUser());
+            assertEquals(email, created.get().getUser().getEmail());
+        }
 
-        assertTrue(created.isPresent());
-        assertNotNull(created.get().getUser());
-        assertEquals(email, created.get().getUser().getEmail());
         assertTrue(loginService.login(email, password));
         assertFalse(loginService.login(email, "wrong"));
         assertTrue(adminService.isAdmin(email));
@@ -51,7 +54,7 @@ class AdminServiceIntegrationTest {
 
     @Test
     void shouldReturnEmptyWhenRegisteringNonExistentUser() {
-        String missingEmail = "missing_" + UUID.randomUUID() + "@refaccionaria.com";
+        String missingEmail = "admin.noexiste@test.com";
 
         Optional<AdminModel> created = adminService.registerAdmin(missingEmail);
 

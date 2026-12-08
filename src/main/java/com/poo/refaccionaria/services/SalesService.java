@@ -48,6 +48,18 @@ public class SalesService {
         }
     }
 
+    public SalesModel findById(String saleId) {
+        try (Session session = sessionFactory.openSession()) {
+            return session.createQuery(
+                    "SELECT s FROM SalesModel s " +
+                            "JOIN FETCH s.location " +
+                            "LEFT JOIN FETCH s.seller " +
+                            "WHERE s.id = :saleId",
+                    SalesModel.class
+            ).setParameter("saleId", saleId).uniqueResult();
+        }
+    }
+
     public SalesModel createSale(LocationModel location, UserModel seller, String paymentMethod, List<SaleLineRequest> lines) {
         if (location == null) throw new IllegalArgumentException("Selecciona una ubicación.");
         if (lines == null || lines.isEmpty()) throw new IllegalArgumentException("La venta debe tener al menos un producto.");

@@ -8,6 +8,7 @@ import com.poo.refaccionaria.models.ProviderModel;
 import com.poo.refaccionaria.models.SalesModel;
 import com.poo.refaccionaria.models.SalesProductsModel;
 import com.poo.refaccionaria.models.UserModel;
+import com.poo.refaccionaria.models.id.ProductId;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -17,7 +18,6 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -41,13 +41,13 @@ class SalesServiceTest {
 
     @Test
     void creaYConsultaVentaConDetalle() {
-        ProviderModel provider = createProvider("Proveedor Venta " + UUID.randomUUID());
-        LocationModel location = createLocation("Sucursal " + UUID.randomUUID());
-        String sku = "SKU-" + UUID.randomUUID().toString().substring(0, 8);
-        ProductModel product = createProduct(sku, provider, "Bujia " + sku, new BigDecimal("100.00"));
-        UserModel seller = createUser("Vendedor", "Ventas", "seller-sale-" + UUID.randomUUID() + "@refaccionaria.com");
+        ProviderModel provider = findOrCreateProvider("Proveedor Venta 1");
+        LocationModel location = findOrCreateLocation("Sucursal Venta 1");
+        ProductModel product = findOrCreateProduct("SKU-VENTA-001", provider, "Bujia Venta 1", new BigDecimal("100.00"));
+        UserModel seller = findOrCreateUser("Vendedor", "Ventas", "vendedor.ventas@test.com");
 
-        // crear inventario para que se descuente
+        // preparar inventario con cantidad conocida
+        deleteInventoryIfExists(product, location);
         inventoryService.save(product, location, 10, null);
 
         SalesModel sale = salesService.createSale(
@@ -69,17 +69,25 @@ class SalesServiceTest {
         List<SalesProductsModel> details = salesService.findDetails(sale.getId());
         assertEquals(1, details.size());
         assertEquals(2, details.get(0).getAmount());
-        assertEquals(sku, details.get(0).getProduct().getProductId());
+        assertEquals("SKU-VENTA-001", details.get(0).getProduct().getProductId());
         assertEquals(0, new BigDecimal("100.00").compareTo(details.get(0).getUnitPrice()));
 
         // inventario descontado
         ProductInventoryModel inv = inventoryService.findAll().stream()
-                .filter(i -> i.getProduct().getProductId().equals(sku) && i.getLocation().getId().equals(location.getId()))
+                .filter(i -> i.getProduct().getProductId().equals("SKU-VENTA-001") && i.getLocation().getId().equals(location.getId()))
                 .findFirst().orElseThrow();
         assertEquals(8, inv.getAmount());
     }
 
-    private ProviderModel createProvider(String name) {
+    private ProviderModel findOrCreateProvider(String name) {
+        try (Session session = sessionFactory.openSession()) {
+            ProviderModel existing = session.createQuery(
+                            "FROM ProviderModel p WHERE p.name = :name", ProviderModel.class)
+                    .setParameter("name", name)
+                    .setMaxResults(1)
+                    .uniqueResult();
+            if (existing != null) return existing;
+        }
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -95,7 +103,15 @@ class SalesServiceTest {
         }
     }
 
-    private LocationModel createLocation(String name) {
+    private LocationModel findOrCreateLocation(String name) {
+        try (Session session = sessionFactory.openSession()) {
+            LocationModel existing = session.createQuery(
+                            "FROM LocationModel l WHERE l.name = :name", LocationModel.class)
+                    .setParameter("name", name)
+                    .setMaxResults(1)
+                    .uniqueResult();
+            if (existing != null) return existing;
+        }
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -111,7 +127,11 @@ class SalesServiceTest {
         }
     }
 
-    private ProductModel createProduct(String sku, ProviderModel provider, String name, BigDecimal price) {
+    private ProductModel findOrCreateProduct(String sku, ProviderModel provider, String name, BigDecimal price) {
+        try (Session session = sessionFactory.openSession()) {
+            ProductModel existing = session.find(ProductModel.class, new ProductId(sku, provider.getId()));
+            if (existing != null) return existing;
+        }
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -131,7 +151,14 @@ class SalesServiceTest {
         }
     }
 
-    private UserModel createUser(String name, String lastName, String email) {
+    private UserModel findOrCreateUser(String name, String lastName, String email) {
+        try (Session session = sessionFactory.openSession()) {
+            UserModel existing = session.createQuery(
+                            "FROM UserModel u WHERE u.email = :email", UserModel.class)
+                    .setParameter("email", email)
+                    .uniqueResult();
+            if (existing != null) return existing;
+        }
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -144,6 +171,30 @@ class SalesServiceTest {
             session.persist(u);
             tx.commit();
             return u;
+        } catch (Exception e) {
+            if (tx != null && tx.isActive()) tx.rollback();
+            throw e;
+        }
+    }
+
+    private void deleteInventoryIfExists(ProductModel product, LocationModel location) {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            ProductInventoryModel existing = session.createQuery(
+                            "SELECT i FROM ProductInventoryModel i " +
+                                    "WHERE i.product.productId = :productId " +
+                                    "AND i.product.provider.id = :providerId " +
+                                    "AND i.location.id = :locationId",
+                            ProductInventoryModel.class)
+                    .setParameter("productId", product.getProductId())
+                    .setParameter("providerId", product.getProvider().getId())
+                    .setParameter("locationId", location.getId())
+                    .uniqueResult();
+            if (existing != null) {
+                session.remove(existing);
+            }
+            tx.commit();
         } catch (Exception e) {
             if (tx != null && tx.isActive()) tx.rollback();
             throw e;

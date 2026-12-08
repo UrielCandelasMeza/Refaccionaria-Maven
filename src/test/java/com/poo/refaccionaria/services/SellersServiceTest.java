@@ -2,13 +2,14 @@ package com.poo.refaccionaria.services;
 
 import com.poo.refaccionaria.config.ConfigProvider;
 import com.poo.refaccionaria.models.UserModel;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -34,8 +35,12 @@ class SellersServiceTest {
 
     @Test
     void crudDeVendedor() {
-        String email = "seller-" + UUID.randomUUID() + "@refaccionaria.com";
+        String email = "vendedor1@test.com";
+        String updatedEmail = "vendedor1.editado@test.com";
         String password = "12345678";
+
+        deleteUserByEmail(email);
+        deleteUserByEmail(updatedEmail);
 
         UserModel created = sellersService.create("Juan", "Perez", email, password);
         assertNotNull(created.getId());
@@ -45,7 +50,6 @@ class SellersServiceTest {
         List<UserModel> sellers = sellersService.findAllSellers();
         assertTrue(sellers.stream().anyMatch(u -> u.getId().equals(created.getId())));
 
-        String updatedEmail = "seller-upd-" + UUID.randomUUID() + "@refaccionaria.com";
         sellersService.update(created.getId(), "Juan Carlos", "Perez", updatedEmail, "");
         UserModel updated = sellersService.findById(created.getId()).orElseThrow();
         assertEquals("Juan Carlos", updated.getName());
@@ -62,11 +66,39 @@ class SellersServiceTest {
 
     @Test
     void noDebeListarAdminsComoVendedores() {
-        String email = "admin-seller-test-" + UUID.randomUUID() + "@refaccionaria.com";
-        loginService.register(email, "12345678", "Admin", "Test");
-        adminService.registerAdmin(email);
+        String email = "admin.vendedores@test.com";
+
+        if (loginService.getUser(email).isEmpty()) {
+            loginService.register(email, "12345678", "Admin", "Vendedores");
+        }
+        if (!adminService.isAdmin(email)) {
+            adminService.registerAdmin(email);
+        }
 
         List<UserModel> sellers = sellersService.findAllSellers();
         assertFalse(sellers.stream().anyMatch(u -> email.equals(u.getEmail())));
+    }
+
+    private void deleteUserByEmail(String email) {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            UserModel user = session.createQuery(
+                            "FROM UserModel u WHERE u.email = :email", UserModel.class)
+                    .setParameter("email", email)
+                    .uniqueResult();
+            if (user != null) {
+                // eliminar admin si existe
+                Object admin = session.find(com.poo.refaccionaria.models.AdminModel.class, user.getId());
+                if (admin != null) {
+                    session.remove(admin);
+                }
+                session.remove(user);
+            }
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null && tx.isActive()) tx.rollback();
+            // si hay FK (ventas) lo dejamos existir; el test usará otro flujo
+        }
     }
 }

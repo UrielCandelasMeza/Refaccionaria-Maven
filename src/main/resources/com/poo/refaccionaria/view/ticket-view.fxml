@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.poo.refaccionaria.controllers.TicketController"
+            stylesheets="@styles/crud-view.css"
+            styleClass="crud-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="pos-top-bar">
+            <padding>
+                <Insets top="12" right="24" bottom="12" left="24"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <FontIcon iconLiteral="mdi2w-wrench" iconSize="20" styleClass="pos-brand-icon"/>
+                <Label text="Refaccionaria" styleClass="pos-brand"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Ticket de venta" styleClass="pos-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Volver" fx:id="btnBack" styleClass="pos-btn-secondary" onAction="#handleBack">
+                <graphic><FontIcon iconLiteral="mdi2a-arrow-left" iconSize="15" styleClass="icon-white"/></graphic>
+            </Button>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="16" styleClass="crud-root">
+            <padding>
+                <Insets top="20" right="24" bottom="20" left="24"/>
+            </padding>
+
+            <VBox spacing="14" styleClass="crud-card" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <FontIcon iconLiteral="mdi2r-receipt" iconSize="24" styleClass="crud-title-icon"/>
+                    <Label text="Ticket" styleClass="crud-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblFolio" text="Folio: -" styleClass="field-label"/>
+                </HBox>
+
+                <GridPane hgap="20" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+                    <Label fx:id="lblFecha" text="Fecha: -" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblUbicacion" text="Ubicación: -" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label fx:id="lblVendedor" text="Vendedor: -" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblPago" text="Método de pago: -" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+
+                <TableView fx:id="tableDetails" VBox.vgrow="ALWAYS" styleClass="crud-table">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colSku" text="SKU" minWidth="110" prefWidth="140"/>
+                        <TableColumn fx:id="colProduct" text="Producto" minWidth="240" prefWidth="360"/>
+                        <TableColumn fx:id="colQty" text="Cantidad" minWidth="90" prefWidth="100"/>
+                        <TableColumn fx:id="colUnitPrice" text="P. Unitario" minWidth="110" prefWidth="130"/>
+                        <TableColumn fx:id="colSubtotal" text="Subtotal" minWidth="110" prefWidth="130"/>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="20" alignment="TOP_RIGHT">
+                    <VBox spacing="6" prefWidth="260">
+                        <HBox>
+                            <Label text="Subtotal" styleClass="field-label"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblSubtotal" text="\$0.00" styleClass="field-label"/>
+                        </HBox>
+                        <HBox>
+                            <Label text="IVA" styleClass="field-label"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblIva" text="\$0.00" styleClass="field-label"/>
+                        </HBox>
+                        <Separator/>
+                        <HBox>
+                            <Label text="Total" styleClass="card-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblTotal" text="\$0.00" styleClass="card-title"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+
+                <Label fx:id="lblFeedback" visible="false" managed="false" wrapText="true" styleClass="feedback-label"/>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="Volver a ventas" styleClass="btn-secondary" onAction="#handleBack">
+                        <graphic><FontIcon iconLiteral="mdi2a-arrow-left" iconSize="15" styleClass="icon-dark"/></graphic>
+                    </Button>
+                    <Button text="Generar PDF" fx:id="btnPdf" styleClass="btn-primary" onAction="#handleGeneratePdf">
+                        <graphic><FontIcon iconLiteral="mdi2f-file-pdf-box" iconSize="16" styleClass="icon-white"/></graphic>
+                    </Button>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

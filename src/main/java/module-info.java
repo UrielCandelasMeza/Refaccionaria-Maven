@@ -4,6 +4,10 @@ module com.poo.refaccionaria {
   requires org.xerial.sqlitejdbc;
   requires jakarta.persistence;
   requires org.hibernate.orm.core;
+  requires org.kordamp.ikonli.javafx;
+  requires org.kordamp.ikonli.materialdesign2;
+  requires com.github.librepdf.openpdf;
+  requires java.desktop;
 
   opens com.poo.refaccionaria to javafx.fxml;
   opens com.poo.refaccionaria.controllers to javafx.fxml;

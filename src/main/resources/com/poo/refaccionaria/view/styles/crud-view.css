@@ -110,6 +110,62 @@
 .icon-white { -fx-icon-color: #FFFFFF; }
 .icon-dark  { -fx-icon-color: -fx-text-main; }
 
+/* Top bar POS (referencia visual admin) */
+.pos-top-bar {
+    -fx-background-color: -fx-accent-secondary;
+    -fx-border-color: -fx-accent-primary;
+    -fx-border-width: 0 0 2 0;
+}
+
+.pos-brand-icon {
+    -fx-icon-color: -fx-bg-primary;
+}
+
+.pos-brand {
+    -fx-text-fill: -fx-bg-primary;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.pos-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.pos-btn-primary {
+    -fx-background-color: -fx-accent-primary;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+
+.pos-btn-primary:hover {
+    -fx-background-color: -fx-hover;
+}
+
+.pos-btn-primary .icon-white,
+.pos-btn-secondary .icon-white {
+    -fx-icon-color: #FFFFFF;
+}
+
+.pos-btn-secondary {
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-bg-surface;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+
+.pos-btn-secondary:hover {
+    -fx-background-color: -fx-accent-primary;
+}
+
 .crud-table .column-header-background {
     -fx-background-color: -fx-accent-secondary;
 }
