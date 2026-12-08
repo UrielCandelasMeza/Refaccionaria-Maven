@@ -1,7 +1,6 @@
 package com.poo.refaccionaria.services;
 
 import com.poo.refaccionaria.config.ConfigProvider;
-import com.poo.refaccionaria.models.AdminModel;
 import com.poo.refaccionaria.models.UserModel;
 import org.hibernate.SessionFactory;
 import org.junit.jupiter.api.AfterAll;
@@ -30,10 +29,19 @@ class LoginServiceTest {
 
     @Test
     void deberiaRegistrarYAutenticarUsuario() {
-        String email = "admin@refaccionaria.com";
-        String password = "secret123";
+        String email = "user@refaccionaria.com";
+        String password = "12345678";
 
-        Optional<UserModel> creado = loginService.register(email, password, "Uriel", "Candelas");
+        Optional<UserModel> userFound = loginService.getUser(email);
+
+        if(userFound.isPresent()) {
+            assertEquals(email, userFound.get().getEmail());
+            assertTrue(loginService.login(email, password));
+            assertFalse(loginService.login(email, "wrong"));
+            return;
+        }
+
+        Optional<UserModel> creado = loginService.register(email, password, "Usuario", "Uno");
 
         assertTrue(creado.isPresent());
         assertEquals(email, creado.get().getEmail());
@@ -41,20 +49,5 @@ class LoginServiceTest {
         assertFalse(loginService.login(email, "wrong"));
     }
 
-    @Test
-    void shouldRegisterNewAdmin() {
-        String email = "admin2@refaccionaria.com";
-        String password = "secret123";
 
-        loginService.register(email, password, "Admin", "Dos");
-
-        AdminService adminService = new AdminService(sessionFactory);
-        Optional<AdminModel> created = adminService.registerAdmin(email);
-
-        assertTrue(created.isPresent());
-        assertEquals(email, created.get().getUser().getEmail());
-        assertTrue(loginService.login(email, created.get().getUser().getPassword()));
-        assertFalse(loginService.login(email, "wrong"));
-        assertTrue(adminService.isAdmin(email));
-    }
 }

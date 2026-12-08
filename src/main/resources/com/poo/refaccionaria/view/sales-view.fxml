@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.poo.refaccionaria.controllers.SalesController"
+            stylesheets="@styles/crud-view.css"
+            styleClass="crud-root">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <top>
+        <VBox spacing="10">
+            <padding><Insets bottom="12"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <FontIcon iconLiteral="mdi2c-cash-register" iconSize="24" styleClass="crud-title-icon"/>
+                <Label text="Consulta de Ventas" styleClass="crud-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="searchField" promptText="Buscar por ubicación, vendedor o método..." styleClass="crud-input" prefWidth="300"/>
+                <Button text="Actualizar" styleClass="btn-secondary" onAction="#onRefresh">
+                    <graphic><FontIcon iconLiteral="mdi2r-refresh" iconSize="14" styleClass="icon-dark"/></graphic>
+                </Button>
+            </HBox>
+            <Label fx:id="feedbackLabel" styleClass="feedback-label" managed="false" visible="false"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <TableView fx:id="salesTable" styleClass="crud-table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colSaleDate" text="Fecha" prefWidth="170"/>
+                    <TableColumn fx:id="colSaleLocation" text="Ubicación" prefWidth="160"/>
+                    <TableColumn fx:id="colSaleSeller" text="Vendedor" prefWidth="180"/>
+                    <TableColumn fx:id="colSalePayment" text="Método de pago" prefWidth="130"/>
+                    <TableColumn fx:id="colSaleSubtotal" text="Subtotal" prefWidth="100"/>
+                    <TableColumn fx:id="colSaleTax" text="IVA" prefWidth="90"/>
+                    <TableColumn fx:id="colSaleTotal" text="Total" prefWidth="110"/>
+                </columns>
+            </TableView>
+
+            <Label text="Detalle de venta" styleClass="card-title"/>
+            <TableView fx:id="detailsTable" styleClass="crud-table" prefHeight="220">
+                <columns>
+                    <TableColumn fx:id="colDetailSku" text="SKU" prefWidth="120"/>
+                    <TableColumn fx:id="colDetailName" text="Producto" prefWidth="260"/>
+                    <TableColumn fx:id="colDetailQty" text="Cantidad" prefWidth="90"/>
+                    <TableColumn fx:id="colDetailUnitPrice" text="P. Unitario" prefWidth="110"/>
+                    <TableColumn fx:id="colDetailSubtotal" text="Subtotal" prefWidth="110"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

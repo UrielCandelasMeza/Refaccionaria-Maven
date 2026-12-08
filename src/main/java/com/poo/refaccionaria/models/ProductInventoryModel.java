@@ -1,44 +1,60 @@
 package com.poo.refaccionaria.models;
 
-
-import com.poo.refaccionaria.models.id.ProductInventoryId;
 import jakarta.persistence.*;
-
-import java.math.BigInteger;
+import org.hibernate.annotations.UuidGenerator;
 
 @Entity
-@Table(name = "product_inventory")
-@IdClass(ProductInventoryId.class)
+@Table(
+        name = "product_inventory",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_inventory_product_location",
+                columnNames = {"product_id", "provider_id", "location_id"}
+        )
+)
 public class ProductInventoryModel {
 
     @Id
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "product_id", nullable = false)
-    private ProductModel productId;
+    @UuidGenerator
+    @Column(nullable = false, length = 36, updatable = false)
+    private String id;
 
-    @Id
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumns({
+            @JoinColumn(name = "product_id", referencedColumnName = "product_id", nullable = false),
+            @JoinColumn(name = "provider_id", referencedColumnName = "provider_id", nullable = false)
+    })
+    private ProductModel product;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "location_id", nullable = false)
     private LocationModel location;
 
     @Column(nullable = false)
-    private BigInteger amount;
+    private int amount;
 
     public ProductInventoryModel() {
     }
 
-    public ProductInventoryModel(ProductModel productId, LocationModel location, BigInteger amount) {
-        this.productId = productId;
+    public ProductInventoryModel(ProductModel product, LocationModel location, int amount) {
+        this.product = product;
         this.location = location;
         this.amount = amount;
     }
 
-    public ProductModel getProductId() {
-        return productId;
+    public String getId() {
+        return id;
     }
 
-    public void setProductId(ProductModel productId) {
-        this.productId = productId;
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public ProductModel getProduct() {
+        return product;
+    }
+
+    public void setProduct(ProductModel product) {
+        this.product = product;
     }
 
     public LocationModel getLocation() {
@@ -49,11 +65,11 @@ public class ProductInventoryModel {
         this.location = location;
     }
 
-    public BigInteger getAmount() {
+    public int getAmount() {
         return amount;
     }
 
-    public void setAmount(BigInteger amount) {
+    public void setAmount(int amount) {
         this.amount = amount;
     }
 }

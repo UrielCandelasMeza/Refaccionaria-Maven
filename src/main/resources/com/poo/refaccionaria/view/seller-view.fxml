@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.poo.refaccionaria.controllers.SellersController"
+      stylesheets="@styles/crud-view.css"
+      spacing="16"
+      styleClass="crud-root">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <FontIcon iconLiteral="mdi2a-account-group" iconSize="24" styleClass="crud-title-icon"/>
+        <Label text="Gestión de Vendedores" styleClass="crud-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchSellerField" promptText="Buscar por nombre o correo..." prefWidth="260" styleClass="crud-input"/>
+    </HBox>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <TableView fx:id="sellerTable" HBox.hgrow="ALWAYS" styleClass="crud-table">
+            <columns>
+                <TableColumn fx:id="colSellerName" text="Nombre" prefWidth="180"/>
+                <TableColumn fx:id="colSellerLastName" text="Apellido" prefWidth="160"/>
+                <TableColumn fx:id="colSellerEmail" text="Correo" prefWidth="240"/>
+                <TableColumn fx:id="colSellerActive" text="Estado" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <VBox spacing="10" prefWidth="320" styleClass="crud-card">
+            <padding>
+                <Insets top="18" right="18" bottom="18" left="18"/>
+            </padding>
+            <Label text="Datos del vendedor" styleClass="card-title"/>
+
+            <Label text="Nombre *" styleClass="field-label"/>
+            <TextField fx:id="txtName" promptText="Ej. Carlos" styleClass="crud-input"/>
+
+            <Label text="Apellido *" styleClass="field-label"/>
+            <TextField fx:id="txtLastName" promptText="Ej. Mendoza" styleClass="crud-input"/>
+
+            <Label text="Correo *" styleClass="field-label"/>
+            <TextField fx:id="txtEmail" promptText="correo@refaccionaria.com" styleClass="crud-input"/>
+
+            <Label text="Contraseña * (al editar, dejar vacío para no cambiar)" styleClass="field-label" wrapText="true"/>
+            <PasswordField fx:id="txtPassword" promptText="Contraseña" styleClass="crud-input"/>
+
+            <Label fx:id="lblStatus" text="Estado: -" styleClass="field-label"/>
+
+            <Label fx:id="feedbackLabel" visible="false" managed="false" wrapText="true" styleClass="feedback-label"/>
+
+            <HBox spacing="8">
+                <Button text="Guardar" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn-primary" onAction="#handleSave">
+                    <graphic><FontIcon iconLiteral="mdi2c-content-save" iconSize="16" styleClass="icon-white"/></graphic>
+                </Button>
+                <Button text="Nuevo" styleClass="btn-secondary" onAction="#clearForm">
+                    <graphic><FontIcon iconLiteral="mdi2p-plus" iconSize="16" styleClass="icon-dark"/></graphic>
+                </Button>
+            </HBox>
+
+            <Button fx:id="toggleStatusButton" text="Activar / Desactivar" maxWidth="Infinity" styleClass="btn-secondary" onAction="#onToggleStatus">
+                <graphic><FontIcon iconLiteral="mdi2a-account-switch" iconSize="16" styleClass="icon-dark"/></graphic>
+            </Button>
+
+            <Button text="Eliminar seleccionado" maxWidth="Infinity" styleClass="btn-danger" onAction="#handleDelete">
+                <graphic><FontIcon iconLiteral="mdi2d-delete-outline" iconSize="16" styleClass="icon-white"/></graphic>
+            </Button>
+        </VBox>
+    </HBox>
+</VBox>

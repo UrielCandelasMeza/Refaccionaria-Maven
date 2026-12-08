@@ -28,6 +28,9 @@ public class UserModel {
     @Column(nullable = false)
     private String password;
 
+    @Column(name = "active")
+    private Boolean active = Boolean.TRUE;
+
     public UserModel() {
     }
 
@@ -37,6 +40,7 @@ public class UserModel {
         this.lastName = lastName;
         this.email = email;
         this.password = password;
+        this.active = true;
     }
 
     public String getId() {
@@ -77,5 +81,19 @@ public class UserModel {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public boolean isActive() {
+        return !Boolean.FALSE.equals(active);
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    public String getFullName() {
+        String n = name == null ? "" : name;
+        String ln = lastName == null ? "" : lastName;
+        return (n + " " + ln).trim();
     }
 }

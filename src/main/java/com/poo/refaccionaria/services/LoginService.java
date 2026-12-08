@@ -59,4 +59,20 @@ public class LoginService {
             throw e;
         }
     }
+
+    public Optional<UserModel> getUser(String email) {
+        try(Session session = sessionFactory.openSession()) {
+            UserModel userFound = session.createQuery(
+                            "FROM UserModel u WHERE u.email = :email",
+                            UserModel.class)
+                    .setParameter("email", email)
+                    .uniqueResult();
+
+            if(userFound == null) {
+                return Optional.empty();
+            }
+
+            return Optional.of(userFound);
+         }
+    }
 }

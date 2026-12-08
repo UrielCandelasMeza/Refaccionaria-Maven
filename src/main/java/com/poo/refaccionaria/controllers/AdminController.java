@@ -20,6 +20,9 @@ public class AdminController {
     private static final String VIEW_PRODUCTS = "/com/poo/refaccionaria/view/products-view.fxml";
     private static final String VIEW_PROVIDERS = "/com/poo/refaccionaria/view/providers-view.fxml";
     private static final String VIEW_LOCATIONS = "/com/poo/refaccionaria/view/locations-view.fxml";
+    private static final String VIEW_INVENTORY = "/com/poo/refaccionaria/view/inventory-view.fxml";
+    private static final String VIEW_SALES = "/com/poo/refaccionaria/view/sales-view.fxml";
+    private static final String VIEW_SELLERS = "/com/poo/refaccionaria/view/seller-view.fxml";
 
     private final AdminService adminService;
     private final Navigator navigator;
@@ -98,16 +101,19 @@ public class AdminController {
 
     @FXML
     private void onGestionarInventario() {
-        // TODO: implementar vista de inventario
+        setActive(btnInventario);
+        loadSubView(VIEW_INVENTORY);
     }
 
     @FXML
     private void onConsultarVentas() {
-        // TODO: implementar vista de ventas
+        setActive(btnVentas);
+        loadSubView(VIEW_SALES);
     }
 
     @FXML
     private void onGestionarVendedores() {
-        // TODO: implementar vista de vendedores
+        setActive(btnVendedores);
+        loadSubView(VIEW_SELLERS);
     }
 }

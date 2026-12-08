@@ -5,20 +5,26 @@ import java.io.IOException;
 import com.poo.refaccionaria.config.ConfigProvider;
 import com.poo.refaccionaria.controllers.AdminController;
 import com.poo.refaccionaria.controllers.HomeController;
+import com.poo.refaccionaria.controllers.InventoryController;
 import com.poo.refaccionaria.controllers.LocationsController;
 import com.poo.refaccionaria.controllers.LoginController;
 import com.poo.refaccionaria.controllers.MainViewController;
 import com.poo.refaccionaria.controllers.Navigator;
 import com.poo.refaccionaria.controllers.ProductsController;
 import com.poo.refaccionaria.controllers.ProvidersController;
+import com.poo.refaccionaria.controllers.SalesController;
 import com.poo.refaccionaria.controllers.SellerController;
+import com.poo.refaccionaria.controllers.SellersController;
 import com.poo.refaccionaria.controllers.UserSession;
 import com.poo.refaccionaria.controllers.ViewRegistry;
 import com.poo.refaccionaria.services.AdminService;
+import com.poo.refaccionaria.services.InventoryService;
 import com.poo.refaccionaria.services.LocationService;
 import com.poo.refaccionaria.services.LoginService;
 import com.poo.refaccionaria.services.ProductService;
 import com.poo.refaccionaria.services.ProviderService;
+import com.poo.refaccionaria.services.SalesService;
+import com.poo.refaccionaria.services.SellersService;
 import com.poo.refaccionaria.services.UserService;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -45,6 +51,9 @@ public class App extends Application {
         ProductService productService = new ProductService(sessionFactory);
         ProviderService providerService = new ProviderService(sessionFactory);
         LocationService locationService = new LocationService(sessionFactory);
+        InventoryService inventoryService = new InventoryService(sessionFactory);
+        SalesService salesService = new SalesService(sessionFactory);
+        SellersService sellersService = new SellersService(sessionFactory);
         UserSession userSession = new UserSession();
 
         ViewRegistry registry = new ViewRegistry();
@@ -58,6 +67,9 @@ public class App extends Application {
         registry.register(ProductsController.class, () -> new ProductsController(productService));
         registry.register(ProvidersController.class, () -> new ProvidersController(providerService));
         registry.register(LocationsController.class, () -> new LocationsController(locationService));
+        registry.register(InventoryController.class, () -> new InventoryController(inventoryService));
+        registry.register(SalesController.class, () -> new SalesController(salesService));
+        registry.register(SellersController.class, () -> new SellersController(sellersService));
 
         var fxmlUrl = App.class.getResource("/com/poo/refaccionaria/view/main-view.fxml");
         if (fxmlUrl == null)

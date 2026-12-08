@@ -54,10 +54,15 @@ public class ConfigProvider {
 
     /** Es un metodo <b>void</b> que se dedica a cerrar la sessionFactory */
     public void closeSessionFactory() {
-        if(this.sessionFactory == null || !(this.sessionFactory.isOpen())) {
+        if(this.sessionFactory == null || this.sessionFactory.isClosed()) {
             return;
         }
-        this.sessionFactory.close();
+        synchronized (ConfigProvider.class) {
+            if (this.sessionFactory != null && !this.sessionFactory.isClosed()) {
+                this.sessionFactory.close();
+                this.sessionFactory = null;
+            }
+        }
     }
 
     /** Es un metodo <b>void</b> que se dedica a crear la sessionFactory */
@@ -67,7 +72,10 @@ public class ConfigProvider {
                 .addAnnotatedClass(com.poo.refaccionaria.models.AdminModel.class)
                 .addAnnotatedClass(com.poo.refaccionaria.models.ProductModel.class)
                 .addAnnotatedClass(com.poo.refaccionaria.models.ProviderModel.class)
-                .addAnnotatedClass(com.poo.refaccionaria.models.LocationModel.class);
+                .addAnnotatedClass(com.poo.refaccionaria.models.LocationModel.class)
+                .addAnnotatedClass(com.poo.refaccionaria.models.ProductInventoryModel.class)
+                .addAnnotatedClass(com.poo.refaccionaria.models.SalesModel.class)
+                .addAnnotatedClass(com.poo.refaccionaria.models.SalesProductsModel.class);
         this.sessionFactory = config.buildSessionFactory();
     }
 
